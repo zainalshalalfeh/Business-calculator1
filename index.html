@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+      <link rel="icon" type="image/png" href="lif (2).png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاسبة المعدل الذكية ✨</title>
+ <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- حلول متعددة لـ Font Awesome (يمكن استخدام أحدها) -->
+  
+  <!-- الحل 1: نسخة محدثة من CDNJS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- الحل 2: بديل من jsDelivr -->
+  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css"> -->
+  
+  <!-- سياسة أمان المحتوى -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com;">
+</head>
+<style>
+
+    :root {
+      --primary: #0052c9;
+      --primary-dark: #003a8c;
+      --primary-light: #4d7fe3;
+      --accent: #ff6b35;
+      --accent-light: #ff8e65;
+      --dark: #121212;
+      --darker: #0a0a0a;
+      --light: #f8f9fa;
+      --gray: #2d3748;
+      --card-bg: rgba(18, 18, 18, 0.8);
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0c0c0c, #1a1a2e, #16213e);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .bg-animation div {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      opacity: 0.1;
+      animation: float 15s infinite linear;
+    }
+
+    .bg-animation div:nth-child(1) {
+      width: 80vh;
+      height: 80vh;
+      top: -30vh;
+      right: -20vh;
+      animation-delay: 0s;
+    }
+
+    .bg-animation div:nth-child(2) {
+      width: 60vh;
+      height: 60vh;
+      bottom: -20vh;
+      left: -15vh;
+      animation-delay: -5s;
+    }
+
+    .bg-animation div:nth-child(3) {
+      width: 40vh;
+      height: 40vh;
+      top: 40vh;
+      left: 20vh;
+      animation-delay: -10s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+      33% {
+        transform: translate(30px, -50px) rotate(120deg);
+      }
+      66% {
+        transform: translate(-20px, 20px) rotate(240deg);
+      }
+      100% {
+        transform: translate(0, 0) rotate(360deg);
+      }
+    }
+
+    header {
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1.2rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 15px rgba(0, 82, 201, 0.4);
+    }
+
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+      z-index: -1;
+      border-radius: 30px;
+    }
+
+    nav a:hover::before,
+    nav a.active::before {
+      width: 100%;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 82, 201, 0.4);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #ccc;
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .news-bar {
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+      margin: 0 2rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .news-bar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transform: translateX(-100%);
+      animation: shine 3s infinite;
+    }
+
+    @keyframes shine {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--glass-border);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(to left, var(--primary), var(--accent));
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+      font-size: 1.6rem;
+      color: var(--light);
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+      color: var(--light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group label i {
+      color: var(--accent);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      color: var(--light);
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 82, 201, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .form-control::placeholder {
+      color: #aaa;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      box-shadow: 0 5px 15px rgba(0, 82, 201, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn:hover::before {
+      opacity: 1;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 82, 201, 0.4);
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .result {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.2rem;
+      border-right: 4px solid var(--accent);
+      color: var(--light);
+      transition: all 0.3s ease;
+    }
+
+    .result.highlight {
+      background: rgba(0, 82, 201, 0.2);
+      color: white;
+      transform: scale(1.02);
+    }
+
+    footer {
+      background: rgba(10, 10, 10, 0.8);
+      border-top: 1px solid var(--glass-border);
+      padding: 2.5rem 0;
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .footer-content p {
+      color: #ccc;
+      margin-bottom: 1.5rem;
+    }
+
+    /* تأثيرات دخول للبطاقات */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    /* تحسينات للشاشات الصغيرة */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav ul {
+        gap: 0.8rem;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .container {
+        grid-template-columns: 1fr;
+        padding: 0 1rem 2rem;
+      }
+      
+      .card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-animation">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-calculator"></i>
+        </div>
+        <div class="logo-text">حاسبة المعدل الذكية</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active"><i class="fas fa-home"></i> الرئيسية</a></li>
+          <li><a href="instructions.html"><i class="fas fa-info-circle"></i> الإرشادات</a></li>
+          <li><a href="about.html"><i class="fas fa-user"></i> حول البرنامج</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>حاسبة المعدل الذكية ✨</h1>
+    <p>أداة متطورة لحساب معدلك الدراسي بدقة فائقة وواجهة مبهرة</p>
+  </section>
+
+  <div class="news-bar">
+    <span>🌟 النجاح يبدأ بخطوة صغيرة! استمر في السعي نحو التميز! 🚀</span>
+  </div>
+
+  <div class="container">
+    <!-- السنة الأولى -->
+    <div class="card">
+      <h2>
+        <div class="card-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        مواد السنة الأولى (35 درجة)
+      </h2>
+      <div class="form-group">
+        <label><i class="fas fa-briefcase"></i> إدارة الأعمال</label>
+        <input type="text" class="form-control" id="f1" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-chart-line"></i> التسويق</label>
+        <input type="text" class="form-control" id="f2" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-calculator"></i> المحاسبة</label>
+        <input type="text" class="form-control" id="f3" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-users"></i> إدارة الموارد البشرية</label>
+        <input type="text" class="form-control" id="f4" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-tasks"></i> إدارة المشاريع</label>
+        <input type="text" class="form-control" id="f5" placeholder="P / M / D أو نسبة %">
+      </div>
+      <button class="btn" onclick="calculateFirst()">
+        <span>احسب معدل السنة الأولى</span>
+      </button>
+      <div id="outputFirst" class="result"></div>
+    </div>
+
+    <!-- السنة الثانية -->
+    <div class="card">
+      <h2>
+        <div class="card-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        مواد السنة الثانية (35 درجة)
+      </h2>
+      <div class="form-group">
+        <label><i class="fas fa-lightbulb"></i> ريادة الأعمال</label>
+        <input type="text" class="form-control" id="s1" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-money-bill-wave"></i> التمويل</label>
+        <input type="text" class="form-control" id="s2" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-shopping-cart"></i> إدارة المشتريات</label>
+        <input type="text" class="form-control" id="s3" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-calendar-alt"></i> إدارة الفعاليات</label>
+        <input type="text" class="form-control" id="s4" placeholder="P / M / D أو نسبة %">
+      </div>
+      <button class="btn" onclick="calculateSecond()">
+        <span>احسب معدل السنة الثانية</span>
+      </button>
+      <div id="outputSecond" class="result"></div>
+    </div>
+
+    <!-- المواد المشتركة -->
+    <div class="card">
+      <h2>
+        <div class="card-icon">
+          <i class="fas fa-language"></i>
+        </div>
+        المواد المشتركة (30 درجة)
+      </h2>
+      <div class="form-group">
+        <label><i class="fas fa-language"></i> اللغة الإنجليزية</label>
+        <input type="text" class="form-control" id="c1" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-font"></i> اللغة العربية</label>
+        <input type="text" class="form-control" id="c2" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-landmark"></i> تاريخ الأردن</label>
+        <input type="text" class="form-control" id="c3" placeholder="P / M / D أو نسبة %">
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-mosque"></i> التربية الإسلامية</label>
+        <input type="text" class="form-control" id="c4" placeholder="P / M / D أو نسبة %">
+      </div>
+      <button class="btn" onclick="calculateCommon()">
+        <span>احسب معدل المواد المشتركة</span>
+      </button>
+      <div id="outputCommon" class="result"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 جميع الحقوق محفوظة - زين الشلالفه 🚀</p>
+      <p>تم التطوير بأحدث تقنيات الويب لتجربة مستخدم استثنائية</p>
+    </div>
+  </footer>
+
+  <script>
+    const gradeMap = { P: 60, M: 80, D: 100 };
+
+    function getVal(id) {
+      let v = document.getElementById(id).value.trim().toUpperCase();
+      if (gradeMap[v]) return gradeMap[v];
+      let num = parseFloat(v);
+      return (!isNaN(num) && num >= 0 && num <= 100) ? num : null;
+    }
+
+    function avg(list) {
+      let vals = list.map(id => getVal(id));
+      if (vals.some(v => v === null)) return null;
+      return vals.reduce((a, b) => a + b, 0) / vals.length;
+    }
+
+    function calculateFirst() {
+      const first = avg(["f1", "f2", "f3", "f4", "f5"]);
+      const output = document.getElementById("outputFirst");
+      
+      if (first === null) {
+        output.innerHTML = "⚠️ تأكد من إدخال جميع الدرجات بشكل صحيح";
+        output.classList.remove("highlight");
+        return;
+      }
+      
+      const resFirst = (first / 100) * 35;
+      output.innerHTML = `معدل السنة الأولى: <span style="color: #4d7fe3;">${resFirst.toFixed(2)}</span> / 35`;
+      output.classList.add("highlight");
+    }
+
+    function calculateSecond() {
+      const second = avg(["s1", "s2", "s3", "s4"]);
+      const output = document.getElementById("outputSecond");
+      
+      if (second === null) {
+        output.innerHTML = "⚠️ تأكد من إدخال جميع الدرجات بشكل صحيح";
+        output.classList.remove("highlight");
+        return;
+      }
+      
+      const resSecond = (second / 100) * 35;
+      output.innerHTML = `معدل السنة الثانية: <span style="color: #4d7fe3;">${resSecond.toFixed(2)}</span> / 35`;
+      output.classList.add("highlight");
+    }
+
+    function calculateCommon() {
+      const common = avg(["c1", "c2", "c3", "c4"]);
+      const output = document.getElementById("outputCommon");
+      
+      if (common === null) {
+        output.innerHTML = "⚠️ تأكد من إدخال جميع الدرجات بشكل صحيح";
+        output.classList.remove("highlight");
+        return;
+      }
+      
+      const resCommon = (common / 100) * 30;
+      output.innerHTML = `معدل المواد المشتركة: <span style="color: #4d7fe3;">${resCommon.toFixed(2)}</span> / 30`;
+      output.classList.add("highlight");
+    }
+
+    // تغيير الاقتباسات في شريط الأخبار
+    const quotes = [
+      "🌟 النجاح يبدأ بخطوة صغيرة! استمر في السعي نحو التميز! 🚀",
+      "💡 العلم هو أقوى سلاح يمكنك استخدامه لتغيير العالم! 📚",
+      "🔥 لا تستسلم، فالفشل مجرد فرصة للبداية من جديد! 💪",
+      "🌈 اجعل اليوم أفضل من الأمس وغدًا أفضل من اليوم! 🌟",
+      "🚀 الطموح هو الوقود الذي يدفعك نحو القمة! 🌟",
+      "📖 الاستثمار في المعرفة يدفع أفضل الفوائد! 💡"
+    ];
+
+    let quoteIndex = 0;
+    const newsBar = document.querySelector('.news-bar span');
+    
+    setInterval(() => {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      newsBar.style.opacity = 0;
+      
+      setTimeout(() => {
+        newsBar.textContent = quotes[quoteIndex];
+        newsBar.style.opacity = 1;
+      }, 500);
+    }, 5000);
+  </script>
+</body>
+</html>
